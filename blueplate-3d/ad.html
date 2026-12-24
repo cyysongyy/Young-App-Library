@@ -45,7 +45,7 @@ button{border:1px solid var(--blue);border-radius:30px;background:var(--paper);c
 <h1>藍盤子</h1><h2>BLUE PLATE</h2>
 <p>早安。<br>今天，想慢一點嗎？</p>
 <div class="soon"><b>即將開幕</b><i>Coming soon.....</i></div>
-<button id="start">推門進來　♪</button>
+<button id="start">點一下開聲音　♪</button>
 </div>
 <script>/**
  * @license
@@ -202,10 +202,10 @@ function orbit(){C.position.set(ctr.x+dist*Math.cos(pitch)*Math.sin(yaw),ctr.y+d
 function fov(f){C.fov=f;C.updateProjectionMatrix()}
 function draw(t){
  if(free){roof.visible=false;fov(60);orbit();fade.style.opacity=0}
- else{const e=play?Math.max(0,(t-t0)/1000):0,i=Math.min(SHOTS.length-1,Math.floor(e/D)),u=Math.min(1,(e-i*D)/D),s=u*u*(3-2*u)*.7+u*.3,sh=SHOTS[i];
+ else{const e=play?Math.max(0,(t-t0)/1000)%(SHOTS.length*D):0,i=Math.min(SHOTS.length-1,Math.floor(e/D)),u=Math.min(1,(e-i*D)/D),s=u*u*(3-2*u)*.7+u*.3,sh=SHOTS[i];
   if(play&&i!==cur)say(i);
   if(play)cap.classList.toggle('off',i<SHOTS.length-1&&(u>.9||u<.06));
-  fade.style.opacity=play&&i>0&&u<.1?(1-u/.1):play&&i<SHOTS.length-1&&u>.92?(u-.92)/.08:0;
+  fade.style.opacity=play&&u<.1?(1-u/.1):play&&i<SHOTS.length-1&&u>.92?(u-.92)/.08:0;
   // 直式螢幕加大垂直視角，保住左右畫面
   fov(Math.min(86,Math.max(55,2*Math.atan(Math.tan(.42)/C.aspect)*180/Math.PI)));
   if(sh[2]){roof.visible=true;C.position.copy(V(sh[2]).lerp(V(sh[3]),s));C.lookAt(V(sh[4]).lerp(V(sh[5]),s))}
@@ -231,8 +231,15 @@ function music(){try{if(navigator.audioSession)navigator.audioSession.type='play
  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=new A();AC.resume();
  const d=song(AC.sampleRate),buf=AC.createBuffer(1,d.length,AC.sampleRate);buf.getChannelData(0).set(d);
  const src=AC.createBufferSource();src.buffer=buf;src.loop=true;gain=AC.createGain();gain.gain.setValueAtTime(0,AC.currentTime);gain.gain.linearRampToValueAtTime(.8,AC.currentTime+1.2);src.connect(gain).connect(AC.destination);src.start()}
-$('start').onclick=()=>{$('cover').classList.add('gone');if(!AC)music();play=true;free=false;cur=-1;t0=performance.now()};
-$('snd').onclick=()=>{on=!on;if(AC){AC.resume();gain.gain.cancelScheduledValues(AC.currentTime);gain.gain.value=on?.8:0}$('snd').textContent=on?'音樂　開':'音樂　關'};
+// 畫面自動播放；聲音受瀏覽器限制，若被擋下，點一下畫面即開
+let began=false;
+function begin(){if(began)return;began=true;$('cover').classList.add('gone');play=true;free=false;cur=-1;t0=performance.now()}
+function label(){$('snd').textContent=!on?'音樂　關':AC&&AC.state!=='running'?'點我開聲音 ♪':'音樂　開'}
+function wake(){if(!AC){music();if(AC)AC.onstatechange=label}if(AC&&on)AC.resume().then(label);label()}
+$('start').onclick=()=>{wake();begin()};
+addEventListener('pointerdown',e=>{if(e.target.id!=='snd'&&on&&(!AC||AC.state!=='running'))wake()},true);
+wake();setTimeout(begin,2600);
+$('snd').onclick=()=>{if(on&&(!AC||AC.state!=='running')){wake();return}on=!on;if(AC){AC.resume();gain.gain.cancelScheduledValues(AC.currentTime);gain.gain.value=on?.8:0}else if(on)wake();label()};
 $('act').onclick=()=>{free=!free;if(free){play=false;yaw=.55;pitch=.85;dist=bdist()*1.2;cap.classList.add('off');$('act').textContent='再看一次'}else{play=true;cur=-1;t0=performance.now();$('act').textContent='自由逛逛'}};
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
 const el=R.domElement,pts=new Map();let pinch=0;
@@ -243,6 +250,7 @@ el.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p||!free)return;const dx=e
  else{yaw-=dx*.006;pitch=Math.max(.15,Math.min(1.5,pitch+dy*.006))}};
 el.onwheel=e=>{e.preventDefault();if(free)dist=Math.max(5,Math.min(35,dist*(e.deltaY>0?1.08:.92)))};
 function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}onresize=resize;resize();
-(function frame(t){draw(t||0);requestAnimationFrame(frame)})();
-window.__seek=s=>{play=true;t0=performance.now()-s*1000};
+let manual=false;(function frame(t){if(manual)return;draw(t||0);requestAnimationFrame(frame)})();
+window.__seek=s=>{began=true;play=true;t0=performance.now()-s*1000};
+window.__frame=s=>{manual=true;began=true;play=true;t0=0;draw(s*1000);label()};
 </script></body></html>
