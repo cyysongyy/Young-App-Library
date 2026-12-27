@@ -115,29 +115,29 @@ for(const x of[XL-.1,XL-1.1]){B(.06,.05,2.8,BLACK,x,H-.04,9.3,roof)}
 for(let i=0;i<5;i++){const z=8.5+i*.45;B(.01,1.1,.01,BLACK,XL-.1,H-.6,z,roof);ball(.065,col(0xffd27a),XL-.1,H-1.22,z).scale.y=1.5;B(.06,.08,.06,0xa8874a,XL-.1,H-1.12,z,roof)}
 
 // ---- 地板高低差 ----
-const GAP=[[0,0],[1.4,2],[2.8,5],[3.3,7],[4,8],[10.7,18],[L,18]],K=1; // [距主牆 m, 線到地 cm]；3D 為實際比例
+const GAP=[[0,0],[1.5,.5],[5.7,9],[10.7,18],[L,18]],K=1; // [距主牆 m, 比內側角落低幾 cm]；線到地高度 = 落差 + 3 cm
 function gap(z){let i=1;while(i<GAP.length-1&&z>GAP[i][0])i++;const[a,b]=[GAP[i-1],GAP[i]];return a[1]+(b[1]-a[1])*Math.min(1,(z-a[0])/(b[0]-a[0]))}
-const fy=z=>(18-gap(z))/100*K,LY=18/100*K+.015;const LV=new THREE.Group();LV.visible=false;S.add(LV);
+const fy=z=>(18-gap(z))/100*K,LY=21/100*K;const LV=new THREE.Group();LV.visible=false;S.add(LV);
 {const g=new THREE.PlaneGeometry(XR-XL,L,1,112);g.rotateX(-Math.PI/2);g.translate((XL+XR)/2,0,L/2);
  const p=g.attributes.position,cs=[],lo=new THREE.Color(0x2f62d9),mid=new THREE.Color(0xf2d24b),hi=new THREE.Color(0xd9482f);
  for(let i=0;i<p.count;i++){const z=p.getZ(i),t=1-gap(z)/18;p.setY(i,fy(z)+.01);const c=t<.5?lo.clone().lerp(mid,t*2):mid.clone().lerp(hi,t*2-1);cs.push(c.r,c.g,c.b)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));LV.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})))}
 const laser=col(0x00e6a0);
-B(.015,.015,L,0x00e6a0,XR-.04,LY,L/2,LV);B(.015,.015,L,0x00e6a0,XL+.04,LY,L/2,LV);B(XR-XL,.015,.015,0x00e6a0,(XL+XR)/2,LY,.04,LV);B(XR-XL,.015,.015,0x00e6a0,(XL+XR)/2,LY,L-.04,LV);
-function label(t,x,y,z){const c=document.createElement('canvas');c.width=256;c.height=80;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,256,80);q.fillStyle='#111';q.font='bold 40px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(t,128,42);
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(.8,.25,1);s.position.set(x,y,z);LV.add(s)}
-for(const[z,t]of[[.05,'0 cm'],[2.8,'約 5 cm'],[4,'約 8 cm'],[10.7,'約 18 cm']]){B(.04,Math.max(.01,LY-fy(z)),.04,0xffffff,XR-.04,(LY+fy(z))/2,z,LV);label(t,XR,LY+.4,z)}
+for(const y of[LY,LY+.1]){B(.015,.012,L,0x00e6a0,XR-.04,y,L/2,LV);B(.015,.012,L,0x00e6a0,XL+.04,y,L/2,LV);B(XR-XL,.012,.015,0x00e6a0,(XL+XR)/2,y,.04,LV);B(XR-XL,.012,.015,0x00e6a0,(XL+XR)/2,y,L-.04,LV)}
+function label(t,x,y,z){const c=document.createElement('canvas');c.width=400;c.height=80;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,400,80);q.fillStyle='#111';q.font='bold 52px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(t,200,42);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(2.4,.48,1);s.position.set(x,y,z);LV.add(s)}
+for(const[z,x,t,h]of[[.05,XR,'線高3cm 基準',.5],[2,XR,'線高3.5cm',1.15],[5.7,XL,'線高12 低9cm',.8],[10.7,XR,'約21 低18cm',.6]]){const px=x>0?x-.04:x+.04;B(.04,Math.max(.01,LY-fy(z)),.04,0xffffff,px,(LY+fy(z))/2,z,LV);label(t,x,LY+h,z)}
 // 側面剖面圖（左：內側主牆，右：門口）
 {const X=z=>40+z/L*500,Y=c=>40+c*5.3;const path=a=>a.map((q,i)=>(i?'L':'M')+X(q[0])+' '+Y(q[1])).join(' ');
- let s=`<b>地板高低差剖面（照片推估值）</b><br>此剖面圖放大高度方便判讀；下方 3D 是實際比例<svg viewBox="0 0 560 205" font-size="19">
+ let s=`<b>地板高低差剖面（依捲尺照片更新）</b><br>此剖面圖放大高度方便判讀；下方 3D 是實際比例<svg viewBox="0 0 560 205" font-size="19">
  <path d="${path(GAP)}L${X(L)} 172L${X(0)} 172Z" fill="#d9d6cf"/>
  <path d="M${X(0)} ${Y(0)}H${X(L)}" stroke="#00b87c" stroke-width="3"/>
- <path d="${path(GAP.slice(0,5))}" stroke="#333" stroke-width="3" fill="none"/>
- <path d="${path(GAP.slice(4))}" stroke="#333" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`;
- for(const[z,c,t]of[[0,0,'0'],[2.8,5,'約5'],[4,8,'約8'],[10.7,18,'約18']])s+=`<path d="M${X(z)} ${Y(0)}V${Y(c)}" stroke="#c0392b" stroke-width="2"/><circle cx="${X(z)}" cy="${Y(c)}" r="4" fill="#c0392b"/><text x="${X(z)+(c==8||c==0?4:-6)}" y="${Y(c)+(c==8?27:25)}" text-anchor="${c==8||c==0?'start':'end'}">${t} cm</text>`;
- s+=`<text x="40" y="24">內側主牆（高）</text><text x="540" y="24" text-anchor="end">門口（低）</text><text x="280" y="24" text-anchor="middle" fill="#00875c">水平雷射線</text><text x="40" y="196">實線：右牆照片　虛線：中段沒量到，直線假設</text></svg>`;
+ <path d="${path(GAP.slice(0,3))}" stroke="#333" stroke-width="3" fill="none"/>
+ <path d="${path(GAP.slice(2))}" stroke="#333" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`;
+ for(const[z,c,t,an]of[[0,0,'線高3・低0','start'],[5.7,9,'線高12・低9','end'],[10.7,18,'約低18','end']])s+=`<path d="M${X(z)} ${Y(0)}V${Y(c)}" stroke="#c0392b" stroke-width="2"/><circle cx="${X(z)}" cy="${Y(c)}" r="4" fill="#c0392b"/><text x="${X(z)+(an=='start'?4:-6)}" y="${Y(c)+28}" text-anchor="${an}">${t}${t.startsWith('約')?' cm':''}</text>`;
+ s+=`<text x="40" y="24">內側主牆（高）</text><text x="540" y="24" text-anchor="end">門口（低）</text><text x="280" y="24" text-anchor="middle" fill="#00875c">水平雷射線</text><text x="40" y="196">實線：捲尺實量　虛線：門口尚未實量</text></svg>`;
  document.getElementById('lv').innerHTML=s}
-function level(on){LV.visible=on;document.getElementById('lv').style.display=on?'block':'none';dirty=true}
+function level(on){LV.children.forEach(o=>o.isSprite&&o.scale.set(...(mode=='walk'?[1,.2,1]:[2.4,.48,1])));LV.visible=on;document.getElementById('lv').style.display=on?'block':'none';dirty=true}
 S.scale.setScalar(2.27/2.45); // 以實量門面開口 2.27 m 為比例基準
 // ---- 視角控制 ----
 let mode='orbit',yaw=.5,pitch=.75,dist=14,tgt=new THREE.Vector3(-.6,.8,L/2),pos=new THREE.Vector3(0,1.55,9.8),showRoof=false;
