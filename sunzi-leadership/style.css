@@ -67,6 +67,20 @@ textarea{min-height:104px;resize:vertical;display:block}
 .saved{color:var(--ink2);font-size:.95rem;min-height:1.75em}
 .pager{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:34px;padding-top:12px}
 .pager a{padding:10px 0;min-height:44px}
+/* 故事 */
+.recap{margin-top:26px;color:var(--ink2);font-size:.95rem}
+.tale{margin-top:22px;font-size:1.12rem;line-height:1.9}.recap+.tale{margin-top:8px}
+.pick label{display:block;margin:10px 0 0;font-weight:400;position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;padding:13px 16px;border:1.5px solid var(--field);border-radius:8px;background:var(--card)}
+.pick label:hover span{border-color:var(--ink)}
+.pick input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--cord);outline-offset:2px}
+.delta{display:flex;gap:18px;margin-top:14px;font-weight:700}.delta .up{color:#256146}.delta .dn{color:#8a2c21}
+.meter.wide{grid-template-columns:4.6em 1fr 2.2em}.meter i::after{transition:width .5s}
+.rulebox{margin-top:20px;font:700 1.35rem/1.6 var(--serif);color:var(--cord)}
+.btn.small{min-height:46px;padding:8px 16px}
+.hero .row{margin-top:20px}
 /* 清單 */
 .list{list-style:none;padding:0;margin:20px 0 0}
 .list>li{border-top:1px solid var(--line);padding:18px 0}
@@ -100,7 +114,7 @@ dt{color:var(--ink2)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .bar a{flex:1;max-width:130px;text-align:center;text-decoration:none;padding:16px 2px 14px;border-top:4px solid transparent}
 .bar a[aria-current]{border-color:var(--cord);font-weight:700}
 @media(min-width:700px){.slips{grid-template-columns:repeat(13,1fr)}.slips a{height:250px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 /* 手冊列印 */
 .book article{border-top:2px solid var(--ink);padding:18px 0}
 .book article h2 small{font:400 1rem var(--sans);color:var(--ink2);margin-left:.6em}
