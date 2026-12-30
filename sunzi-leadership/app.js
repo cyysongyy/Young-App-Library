@@ -19,15 +19,37 @@ const pactItem=(p,i)=>{const d=Math.round((midnight(p.due)-midnight(Date.now()))
 function bindPacts(again){$$('[data-pact]').forEach(b=>b.onclick=()=>{const p=db.pacts[b.dataset.pact],r=b.dataset.r;r==='延三天'?p.due=Date.now()+3*864e5:(p.res=r,p.end=Date.now());const ok=save();again();main.focus({preventScroll:true});say(ok?(r==='延三天'?'已延三天':'已記下：'+r):FAIL)})}
 const openPacts=()=>db.pacts.map((p,i)=>[p,i]).filter(([p])=>!p.res).sort((a,b)=>a[0].due-b[0].due);
 function home(){
- const d=new Date(),i=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5))%13,c=CHAPTERS[i],n=next(),k=count(),op=openPacts();
+ const d=new Date(),i=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5))%13,c=CHAPTERS[i],n=next(),k=count(),op=openPacts(),ad=advice(),sty=style(db.choice);
  main.innerHTML=`<div class="hero"><div><h1>孫子兵法<br>領導教戰守則</h1><p>${k?`你已經帶這個小組走過 ${k} 篇。${n<0?'故事走完了，看看你的結局。':''}`:'一本由你做決定的兵法書。你剛接下九人小組，十三週後要上線。每一篇，故事會停下來等你選。'}</p>
  <div class="row">${n<0?'<a class="btn" href="#end">看結局</a>':`<a class="btn" href="#c${n+1}">${k?`繼續讀：${CHAPTERS[n].n}篇`:'翻開第一篇'}</a>`}</div>
  <ol class="slips">${CHAPTERS.map((c,i)=>`<li><a href="#c${i+1}" class="${read(i)?'done':''}" aria-label="第${NUM[i]}篇 ${c.n}：${c.theme}${read(i)?'，已讀':''}"><span>${c.n}</span>${read(i)?'<i>✓</i>':''}</a></li>`).join('')}</ol></div></div>
  ${op.length?`<section><h2>你和自己的約定</h2><p class="lead">書裡選好的事，回到真實工作做了嗎？</p><ul class="list">${op.map(([p,i])=>pactItem(p,i)).join('')}</ul></section>`:''}
+ ${ad.length?`<section><h2>接下來適合你的</h2><ul class="list">${ad.map(x=>`<li><p>${x.why}</p>${refs([x.c])}</li>`).join('')}</ul></section>`:''}
+ ${askBox}
  ${k?`<section><h2>你的小組現在</h2>${teamView()}</section>`:''}
+ ${sty?styleView(sty):''}
  <section class="today"><h2 class="src">今天的守則</h2><p class="say">${c.rule}</p><p class="lead">「${c.q}」<br>${c.n}篇</p></section>
- <section><h2>手上有真的難題？</h2><p class="lead">不用照順序讀。從情境找篇章，或用五個步驟把一個決定想清楚。</p><div class="row"><a class="btn alt" href="#scenes">查情境</a><a class="btn alt" href="#card">寫決策卡</a><a class="btn alt" href="#book">列印手冊</a></div></section>${foot}`;
- bindPacts(home)}
+ <section><h2>其他工具</h2><div class="row"><a class="btn alt" href="#scenes">情境清單</a><a class="btn alt" href="#card">決策卡</a><a class="btn alt" href="#book">列印手冊</a></div></section>${foot}`;
+ bindPacts(home);bindAsk()}
+
+/* 依紀錄推薦：每一則都說明理由 */
+const kept=c=>db.pacts.some(p=>p.c===c);
+function advice(){const out=[],add=(c,why)=>{if(!kept(c)&&!out.some(x=>x.c===c))out.push({c,why})},v=db.virtues[0],r=db.cards.find(x=>x.res),s=style(db.choice);
+ if(v){const lo=Math.min(...v.s);if(v.s.some(x=>x>lo)){const i=v.s.indexOf(lo);add(VIRTUES[i].c,`五德自評裡，你給「${VIRTUES[i].k}」的分數最低。`)}}
+ if(r&&r.res==='下次改做法')add(7,'你有一張決策卡寫著「下次改做法」，這篇談怎麼同時看好處和壞處。');
+ if(r&&r.me==='清楚'&&r.you==='還不清楚')add(12,'你做決定時還不清楚對方要什麼，這篇談怎麼問到實情。');
+ if(s)add(s.c,`你在故事裡的習慣是「${s.n}」，這篇剛好補這一塊。`);
+ return out.slice(0,2)}
+const styleView=s=>`<section><h2>你在故事裡的帶人習慣</h2><p class="habit">${s.n}</p><p class="lead">你選過的 ${s.k} 篇裡，有 ${s.times} 篇是這樣做。</p><dl><div><dt>好處</dt><dd>${s.g}</dd></div><div><dt>要留意</dt><dd>${s.x}</dd></div><div><dt>可以試試</dt><dd>${s.do}</dd></div></dl><p class="src">只根據故事裡的選擇，不是性格測驗。繼續讀會跟著改變。</p></section>`;
+const askBox=`<section class="ask"><h2><label for="aq">說說你現在的難題</label></h2><form id="af"><textarea id="aq" placeholder="例如：同仁反對新的做法，會議上沒有人說話"></textarea><div class="row"><button class="btn">幫我找做法</button></div></form><div id="ar" tabindex="-1"></div></section>`;
+function bindAsk(){$('#af').onsubmit=e=>{e.preventDefault();const q=$('#aq').value.trim(),b=$('#ar');if(!q){b.innerHTML='<p class="err">先寫一句話，再幫你找。</p>';$('#aq').focus();return}
+  const m=match(q);
+  if(m.serious)b.innerHTML=m.serious==='self'?'<div class="read"><b>這件事請先找人陪</b><p>如果你或身邊的人有傷害自己的念頭，請現在就聯絡可以信任的人。在台灣可以撥 1925 安心專線，二十四小時都有人接；有立即危險請撥 119。</p></div>'
+   :'<div class="read"><b>這件事請走正式管道</b><p>先確認當事人安全，再依規定通報，找人事、輔導或法律專業協助。不要自己私下調解。有立即危險請撥 110 或 119。</p></div>';
+  else if(!m.hits.length)b.innerHTML='<div class="read"><b>還找不到對應的篇章</b><p>換個說法試試，例如寫出「反對」「拖延」「犯錯」這類字。也可以直接看情境清單。</p></div><div class="row"><a class="btn alt" href="#scenes">看情境清單</a></div>';
+  else{b.innerHTML=m.hits.map((x,i)=>`<div class="hit"><p class="src">${i?'也可能是':'看起來像'}</p><h3>${x.t}</h3><p>${x.first}</p><p class="why">「${CHAPTERS[x.c[0]].q}」</p>${refs(x.c)}</div>`).join('')+'<div class="row"><button class="btn alt" id="ac">把這個難題寫成決策卡</button></div><p class="src">依關鍵字比對，你寫的內容不會送出，也不會儲存。</p>';
+   $('#ac').onclick=()=>{draft={q};step=0;location.hash='card'}}
+  b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}
 
 let peek=false;
 function chapter(i){
@@ -57,7 +79,7 @@ function pactForm(i){const b=$('#pact'),cur=db.pacts.find(p=>p.c===i&&!p.res);
 function end(){const n=next(),v=team();
  if(n>=0){main.innerHTML=`<section><h1>結局還沒寫完</h1><p class="lead">十三篇都做過選擇，才會看到你的結局。還差 ${13-count()} 篇。</p><div class="row"><a class="btn" href="#c${n+1}">繼續讀：${CHAPTERS[n].n}篇</a></div></section>`;return}
  const e=ENDINGS[(v.t>=70?'t':'')+(v.p>=70?'p':'')||'n'],hard=STORY.map((x,i)=>[i,x.o[db.choice[i]]]).filter(([,o])=>o.t<0||o.p<0);
- main.innerHTML=`<section><p class="src">你的結局</p><h1>${e[0]}</h1><p class="tale">${e[1]}</p>${teamView()}</section>
+ main.innerHTML=`<section><p class="src">你的結局</p><h1>${e[0]}</h1><p class="tale">${e[1]}</p>${teamView()}</section>${styleView(style(db.choice))}
  ${hard.length?`<section><h2>這幾個選擇付出了代價</h2><p class="lead">回去換一個做法，結局可能不同。</p><ul class="list">${hard.map(([i,o])=>`<li><h3><a href="#c${i+1}">${CHAPTERS[i].n}篇</a></h3><p>${o.a}</p></li>`).join('')}</ul></section>`:''}
  <section><h2>故事結束，工作還在繼續</h2><p class="lead">每週挑一篇，和自己約定一件事。</p><div class="row"><a class="btn" href="#home">回到目錄</a><button class="btn alt" id="re">從頭再讀一次</button></div><p class="saved" id="st"></p></section>${foot}`;
  $('#re').onclick=ev=>{const b=ev.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次就重新開始';$('#st').textContent='只會清掉故事裡的選擇，筆記和約定都會留著。';return}db.choice={};save();location.hash='c1'}}

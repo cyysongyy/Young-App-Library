@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 T=$(mktemp -d); ( cd "$T" && npm pack --silent @fontsource/noto-serif-tc@6.0.1 @fontsource/noto-sans-tc@6.0.1 >/dev/null && for f in *.tgz; do mkdir "${f%.tgz}" && tar xzf "$f" -C "${f%.tgz}"; done )
-cat data.js story.js app.js index.html > "$T/text.txt"
+cat data.js story.js coach.js app.js index.html > "$T/text.txt"
 # 主檔沒有全形標點和英數，從分片補進來，再合併成一個檔。
 sub(){ D="$T/fontsource-$1-tc-6.0.1/package/files"; P="$D/$1-tc-chinese-traditional-$2-normal"; L=""
   for s in "$P.woff2" "$P-1.woff2" "$P-2.woff2" "$P-4.woff2" "$P-6.woff2" "$D/$1-tc-latin-$2-normal.woff2"; do

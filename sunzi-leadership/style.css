@@ -81,6 +81,12 @@ textarea{min-height:104px;resize:vertical;display:block}
 .rulebox{margin-top:20px;font:700 1.35rem/1.6 var(--serif);color:var(--cord)}
 .btn.small{min-height:46px;padding:8px 16px}
 .hero .row{margin-top:20px}
+/* 難題 */
+.ask{background:var(--card);border-radius:10px;padding:22px 18px}
+.ask h2 label{margin:0;font:inherit}.ask .row{margin-top:12px}
+#ar:focus,#res:focus{outline:none}#ar{scroll-margin-bottom:90px}
+.hit{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.why{color:var(--ink2);margin-top:4px}
+.habit{font:700 1.35rem/1.6 var(--serif);color:var(--cord);margin-top:8px}
 /* 清單 */
 .list{list-style:none;padding:0;margin:20px 0 0}
 .list>li{border-top:1px solid var(--line);padding:18px 0}
