@@ -232,13 +232,6 @@
       ['home_05_proud', ['我今天很努力', 'I tried hard today'], ['我今天很努力，我很棒', 'I tried hard today. Good for me']]] }
   ];
 
-  const DAY = [
-    { i: '🌅', n: ['早自習', 'Morning'], s: ['你走進教室。今天有一個小考。', 'You walk into class. There is a quiz today.'] },
-    { i: '📚', n: ['上課', 'In class'], s: ['老師說：「等一下，每組派一個人上台。」', 'The teacher says: "One person from each group will come up soon."'] },
-    { i: '🍱', n: ['午餐', 'Lunch'], s: ['好朋友在另一桌聊天，沒有看到你。', 'Your friends are chatting at another table and did not see you.'] },
-    { i: '⚽', n: ['下午', 'Afternoon'], s: ['體育課分組，你跟不太熟的同學同一組。', 'In PE, you are in a group with people you do not know well.'] },
-    { i: '🎒', n: ['放學', 'Home time'], s: ['下課了。你想一想今天發生的事。', 'School is over. You think about your day.'] }
-  ];
 
   /* f = replies for a little / medium / very strong */
   const STRENGTH = [
@@ -342,7 +335,6 @@
     g12: ['1–2 年級常用', 'Often grades 1–2'], g34: ['3–4 年級常用', 'Often grades 3–4'], g56: ['5–6 年級常用', 'Often grades 5–6'],
     how: ['你現在覺得怎麼樣？', 'How do you feel right now?'],
     howSub: ['每一種心情都可以來。', 'Every feeling is welcome here.'],
-    explore: ['小島上可以去的地方', 'Places on the island'],
     home: ['回首頁', 'Home'], back: ['上一頁', 'Back'], next: ['下一個', 'Next'], again: ['再玩一次', 'Play again'], done: ['完成', 'Done'],
     read: ['唸給我聽', 'Read to me'], stop: ['停', 'Stop'], settings: ['設定', 'Settings'],
     noVoice: ['這台裝置沒有中文語音。可以請大人幫你唸。', 'This device has no voice for this language. Ask someone to read with you.'],
@@ -398,9 +390,7 @@
     bubble: ['泡泡', 'Bubble'], star: ['星星', 'Star'],
     howNow: ['現在覺得怎麼樣？', 'How do you feel now?'],
     allTools: ['更多方法', 'More ways'],
-    tDay: ['一天的溫度', 'My day\'s temperature'], tDayD: ['五個時間，記下心情', 'Mark your feeling at five times of day'],
     tStr: ['感覺有多強', 'How strong is it?'], tStrD: ['沒有對錯，只是認識自己', 'No right or wrong. Just get to know yourself'],
-    tDayQ: ['這時候，你會有什麼感覺？', 'How would you feel at this time?'],
     tRes: ['你的一天', 'Your day'], tResD: ['高低起伏很正常，就像天氣一樣。', 'Ups and downs are normal, like the weather.'],
     tStrD2: ['選哪一個都對。你願意停下來看看自己，就很棒。', 'Every answer is right. Stopping to notice yourself is what counts.'],
     newCard: ['抽一張', 'Draw a card'], pass: ['不想回答，就換一張。用畫的也可以。', 'You can skip any card. You can draw your answer too.'],
@@ -421,9 +411,9 @@
     a4: ['可以用鍵盤操作：Tab 移動，Enter 選擇。也支援螢幕報讀軟體。', 'Works with a keyboard: Tab to move, Enter to choose. It also supports screen readers.'],
     aClass: ['各班心情簽到（老師看得到）', 'Class check-in (teachers can see it)'],
     aTools: ['老師用的 SEL 工具', 'SEL tools for staff'],
-    aPulse: ['班級脈動', 'Class Pulse'], aArch: ['會議資料庫', 'Meeting archive'], aJour: ['誠致教育基金會陪伴辰光國小', 'The school\'s SEL journey'], aNav: ['SEL 導航員', 'SEL Navigator cards'], aLib: ['Young App Library', 'Young App Library'],
+    aPulse: ['班級脈動', 'Class Pulse'], aNav: ['SEL 導航員', 'SEL Navigator cards'], aLib: ['Young App Library', 'Young App Library'],
     aSrc: ['內容來自 Young App Library 的 SEL 系列 App。', 'Content comes from the SEL apps in the Young App Library.'],
   };
 
-  window.DATA = { FEELINGS, ZONES, LEVELS, TOOLS, WHY, STORIES, WORDS, WORDS_WHY, SIGNALS, SCENES, ROUTINES, DAY, STRENGTH, TALK, REASONS, NEEDS, MATH, UI };
+  window.DATA = { FEELINGS, ZONES, LEVELS, TOOLS, WHY, STORIES, WORDS, WORDS_WHY, SIGNALS, SCENES, ROUTINES, STRENGTH, TALK, REASONS, NEEDS, MATH, UI };
 })();

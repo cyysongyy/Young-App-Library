@@ -5,22 +5,33 @@ One SEL app for every elementary student, combining the SEL apps in the Young Ap
 
 Open `index.html`. No build, no login, no network calls.
 
-## What came from where
+## How it works
 
-| Place in the app | Came from |
-|---|---|
-| 你現在覺得怎麼樣 (feelings check) | 我的心情簽到 (faces, 4/8/12 feelings), 情緒強度測試 |
-| 我想說 (picture cards) | 心情句 from 四色 Phase 3; the picture-card format is new |
-| 平靜角 | 四色 Phase 3, Class Pulse strategies, some SEL 導航員 cards |
-| 情緒故事 | 情緒顏色探索遊戲, 校園心靈導航者, 四色 Phase 2, 情緒顏色遊戲, Emotion Color Game, SEL Emotion Game, My Emotion Palette |
-| 好好說 | 詞彙解毒劑, The Power of Words |
-| 五個手勢 | 辰光手勢大挑戰 |
-| 我的一天 | 和平小島 |
-| 心情溫度計 | 學校一天情緒溫度計, 情緒強度測試 |
-| 聊天卡 | Fun Check-in (the 26 cards that suit children, reworded) |
-| 心情數學 | SEL × 數學素養 |
+Five islands, one for each of the school's SEL themes. Finishing an activity makes an island grow, whatever the answers were.
 
-Staff tools (class check-in, Class Pulse, meeting archive, SEL journey, full SEL 導航員 card bank) stay separate and are linked from 給老師與家長.
+| Island | Theme | Activities |
+|---|---|---|
+| 心情燈塔 | 自我覺察 | feelings check, how strong is it, My words, mood chart |
+| 平靜海灣 | 自我管理 | pufferfish breathing, slow breathing, calm tools |
+| 放大鏡森林 | 社會覺察 | magnifying glass (the iceberg), feeling stories |
+| 發言棒營地 | 關係技巧 | talking stick, kind words, talk cards, five signals |
+| 四步路口 | 負責任的決定 | adventure, 停想選負責, My day, feelings maths |
+
+Three activities are woven from several original apps:
+
+- **小島大冒險**: one story through all five islands: colours, strength, breathing, iceberg, kind words, decision.
+- **全班簽到**: check-in and Class Pulse without names: one boat per child, then a signal, a calm tool and a circle question to do together. A second check-in shows the change.
+- **我的一天**: daily jobs plus a mood for each time of day, drawn as a chart.
+
+The day opens with a theme question and closes with 放學圍圈.
+
+## Where the ideas came from
+
+- School lessons (classroom toolkit): five themes, circle questions and closing sentences, the magnifying glass, 停→想→選→負責.
+- School SEL meetings: the iceberg, saying back what you heard, the talking stick, rock-paper-scissors and taking turns, noticing progress that is hard to see, taking the circle home. No case from a meeting is used.
+- Student apps in the library: check-in, four-colour games, thermometer, kind words, five signals, 和平小島, Fun Check-in, SEL maths, some SEL 導航員 cards.
+
+Class check-in with teacher dashboards, Class Pulse and the full SEL 導航員 card bank stay separate and are linked from 給老師與家長.
 
 ## Made for all
 
@@ -29,7 +40,7 @@ Staff tools (class check-in, Class Pulse, meeting archive, SEL journey, full SEL
 - Read aloud, with the sentence highlighted (uses the device's own voices)
 - Every feeling has a colour, a shape, a face and a word
 - Text sizes, clearer colours, a quiet screen with no movement
-- Keyboard and screen reader support; no timers, no scores
+- Keyboard and screen reader support; no countdowns, no scores
 - Signals and calm activities have another way to do them
 
 ## Privacy
@@ -38,6 +49,6 @@ Feelings and answers stay in the browser tab (`sessionStorage`) and vanish when 
 
 ## Changing the words
 
-All text is in `data.js`. After editing Chinese, run `tools/build.sh` to rebuild 注音 (`zhuyin.js`) and the font. Wrong 注音 can be corrected in `tools/readings.json`.
+Text is in `data.js`, `school.js` and `quest.js`. After editing Chinese, run `tools/build.sh` to rebuild 注音 (`zhuyin.js`) and the font. Wrong 注音 can be corrected in `tools/readings.json`.
 
 Font: [Huninn 粉圓](https://github.com/justfont/Huninn), SIL Open Font License (`FONT-LICENSE.txt`).

@@ -34,7 +34,7 @@ def read(s):
     for i, c in enumerate(s):   # 一 and 不 change tone before the next character
         n = tone(i + 1)
         if c == '不': out[i] = 'ㄅㄨˊ' if n == 'ˋ' else 'ㄅㄨˋ'
-        if c == '一': out[i] = 'ㄧ' if n is None or (i and s[i-1] in '第三二十') or s[i+1:i+2] in ('、', '二', '甲') else 'ㄧˊ' if n in 'ˋ˙' else 'ㄧˋ'
+        if c == '一': out[i] = 'ㄧ' if n is None or (i and s[i-1] in '第三二十期') or s[i+1:i+2] in ('、', '二', '甲') else 'ㄧˊ' if n in 'ˋ˙' else 'ㄧˋ'
     return out
 
 strings = json.load(sys.stdin)
